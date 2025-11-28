@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ventas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Florería Jiménez - Admin</a>
+            <div class="d-flex ms-auto">
+                <span class="navbar-text text-white me-3">Usuario Admin</span>
+                <a class="btn btn-outline-light btn-sm" href="#" id="btnLogout">Cerrar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        
+        <div class="mb-4">
+            <h2 class="h4 fw-bold">Gestión de Ventas</h2>
+            <p class="text-muted">Consulta el historial de transacciones realizadas</p>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4 p-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control border-start-0" id="searchInput" placeholder="Buscar ventas por cliente...">
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="dashboard_vendedor.html" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-list-check"></i> Ir a Pedidos/Apartados
+                    </a>
+                    <button class="btn btn-dark fw-bold" id="btnAgregarVenta">
+                        + AGREGAR VENTA
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100 p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light p-3 rounded me-3"><i class="bi bi-receipt fs-4"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0" id="txtVentasHoy">0</h3>
+                            <small class="text-muted">Ventas Hoy</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100 p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light p-3 rounded me-3"><i class="bi bi-currency-dollar fs-4"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0" id="txtTotalHoy">$0.00</h3>
+                            <small class="text-muted">Total Hoy</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100 p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light p-3 rounded me-3"><i class="bi bi-hourglass-split fs-4"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0" id="txtPendientes">0</h3>
+                            <small class="text-muted">Pendientes</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Método Pago</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <tr><td colspan="7" class="text-center py-4">Cargando datos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/logout.js"></script> 
+    <script src="js/auth_admin.js"></script>
+    
+    <script type="module" src="js/panel_ventas_admin.js"></script>
+</body>
+</html>
